@@ -5,11 +5,19 @@ public class ResultController : MonoBehaviour
 {
    public void TitleScene()
    {
-    SceneManager.LoadScene("Title");
+      FadeController.Instance.FadeOut(() =>
+      {
+       SceneManager.LoadScene("Title");
+       FadeController.Instance.FadeIn();
+      });
    }
 
    public void RetryScene()
    {
-    SceneManager.LoadScene("Main");
+      FadeController.Instance.FadeOut(() =>
+      {
+       SceneManager.LoadScene("Main");
+       FadeController.Instance.FadeIn();
+      });
    }
 }
