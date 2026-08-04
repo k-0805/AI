@@ -50,6 +50,5 @@ public class SecretaryController : MonoBehaviour
 		normalSprite.SetActive(true);
 		lowSprite.SetActive(false);
 
-		secretaryMessageText.text = "";
 	}
 }

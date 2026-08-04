@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5aa861cfdcb8f7b4fa61baf7a7a66ec3
+guid: 899047ef8ef7a1548b0d8436eecdb252
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -410056108600241901
-    second: Hisyo_3_0
+      213: -7455342349814647160
+    second: BackGround_day_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Hisyo_3_0
+      name: BackGround_day_0
       rect:
         serializedVersion: 2
-        x: 27
+        x: 0
         y: 0
-        width: 495
-        height: 974
+        width: 1920
+        height: 1080
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 31157ec44203f4af0800000000000000
-      internalID: -410056108600241901
+      spriteID: 8863f5802ad498890800000000000000
+      internalID: -7455342349814647160
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Hisyo_3_0: -410056108600241901
+      BackGround_day_0: -7455342349814647160
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

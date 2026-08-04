@@ -73,17 +73,28 @@ public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 			starObj.transform.SetParent(reputationStarsContainer, false);
 		}
 	}
-	public void OnPointerClick(PointerEventData eventData)
-	{
-		confirmationWindow.Show(currentData);
-	}
 	public void OnPointerEnter(PointerEventData eventData)
 	{
+		if (selectionView == null) return;
+		if (selectionView.isInteractionLocked) return;   // ★ 共通ロック
+
 		selectionView.OnCardHover(this);
 	}
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
+		if (selectionView == null) return;
+		if (selectionView.isInteractionLocked) return;   // ★ 共通ロック
+
 		selectionView.OnCardHover(null);
 	}
+
+	public void OnPointerClick(PointerEventData eventData)
+	{
+		if (selectionView == null) return;
+		if (selectionView.isInteractionLocked) return;   // ★ 共通ロック
+
+		confirmationWindow.Show(currentData);
+	}
+
 }

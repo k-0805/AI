@@ -14,18 +14,22 @@ public class CompanySelectionView : MonoBehaviour
 	public GameObject MainUi;
 
 	public SecretaryController secretaryController;
+	public TurnStartPanelController turnStartPanelController;
+	public TurnManager turnManager;
 
-	public int currentTurn = 1;
-	public int maxTurn = 3;
 	public TMP_Text turnText;
+
+	public bool isInteractionLocked = false;
 
 	void Start()
 	{
 		confirmationWindow.Initialize(this);
 		resultPanel.Initialize(this);
 
-		UpdateTurnText();
-		NextTurn();
+		turnManager.OnTurnChanged += HandleTurnChanged;
+		turnManager.OnGameFinished += HandleGameFinished;
+
+		turnManager.StartGame();
 	}
 
 	public void OnCardHover(CompanyCard card)
@@ -44,59 +48,7 @@ public class CompanySelectionView : MonoBehaviour
 			secretaryController.ResetToDefault();
 		}
 	}
-
-	// ★企業を選んだ時
-	public void OnCompanyConfirmed(CompanyData data)
-	{
-		// 選んだ企業を記録
-		randomizer.MarkAsUsed(data);
-
-		// ★実利益をスコアに加算
-		scoreManager.AddScore(data.actualProfit, currentTurn - 1);
-
-		// 結果パネル表示
-		resultPanel.ShowResult(data);
-	}
-
-	// ★結果パネルを閉じた時
-	public void OnResultClosed()
-	{
-		// ★ 次がゲーム終了かどうかを先に判定
-		if (currentTurn >= maxTurn)
-		{
-			Debug.Log("ゲーム終了！");
-			messageWindow.HideMessage();
-			MainUi.SetActive(false);
-			// ★ 3ターン目のカードを消す
-			foreach (var card in cards)
-			{
-				card.gameObject.SetActive(false);
-			}
-
-			FadeController.Instance.FadeOut(() =>
-			{
-				SceneManager.LoadScene("ikihuji");
-				FadeController.Instance.FadeIn();
-			});
-
-			return;
-		}
-
-		// ★ ゲーム続行時のみターンを進める
-		currentTurn++;
-
-		UpdateTurnText();
-		NextTurn();
-	}
-
-	// ★ターン数表示
-	void UpdateTurnText()
-	{
-		turnText.text = $"ターン: {currentTurn}";
-	}
-
-	// ★抽選してカードにセット
-	public void NextTurn()
+	void SetCardsForTurn()
 	{
 		var selected = randomizer.GetNextSelection();
 
@@ -106,4 +58,47 @@ public class CompanySelectionView : MonoBehaviour
 			cards[i].SetData(selected[i]);
 		}
 	}
+
+	void HandleTurnChanged(int turn)
+	{
+		turnText.text = $"ターン: {turn}";
+		SetCardsForTurn();   // ← これが正しい
+	}
+
+	// ★企業を選んだ時
+	public void OnCompanyConfirmed(CompanyData data)
+	{
+		// 選んだ企業を記録
+		randomizer.MarkAsUsed(data);
+
+		// ★実利益をスコアに加算
+		scoreManager.AddScore(data.actualProfit, turnManager.currentTurn - 1);
+
+		// 結果パネル表示
+		resultPanel.ShowResult(data);
+	}
+
+	// ★結果パネルを閉じた時
+	void HandleGameFinished()
+	{
+		Debug.Log("ゲーム終了！");
+		messageWindow.HideMessage();
+		MainUi.SetActive(false);
+
+		foreach (var card in cards)
+		{
+			card.gameObject.SetActive(false);
+		}
+
+		FadeController.Instance.FadeOut(() =>
+		{
+			SceneManager.LoadScene("ikihuji");
+			FadeController.Instance.FadeIn();
+		});
+	}
+	public void OnResultClosed()
+	{
+		turnManager.NextTurn();
+	}
+
 }

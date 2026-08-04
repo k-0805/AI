@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 13be8b5dfcba6b0438cf2fd8a4f406b9
+guid: 0f70414742b80ec4f904faba2f76cb60
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6515530043628187934
-    second: Background(test)_0
+      213: 3252308775809802990
+    second: BackGround_evening_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Background(test)_0
+      name: BackGround_evening_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2ee082232ff2495a0800000000000000
-      internalID: -6515530043628187934
+      spriteID: ee26702a995822d20800000000000000
+      internalID: 3252308775809802990
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Background(test)_0: -6515530043628187934
+      BackGround_evening_0: 3252308775809802990
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

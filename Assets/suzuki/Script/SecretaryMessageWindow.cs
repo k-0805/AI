@@ -13,6 +13,6 @@ public class SecretaryMessageWindow : MonoBehaviour
 
 	public void HideMessage()
 	{
-		messageText.gameObject.SetActive(false);
+		gameObject.SetActive(false);
 	}
 }

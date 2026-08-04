@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: aec65d3ba559b1f46b9a540d7b849b60
+guid: b507cbf960605cc4abdfc5114a8728de
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2692087322038133400
-    second: Desk(test)_0
+      213: -8166968087224783253
+    second: Desk_day_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Desk(test)_0
+      name: Desk_day_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1920
-        height: 754
+        height: 788
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 86d959908d8c3aad0800000000000000
-      internalID: -2692087322038133400
+      spriteID: b6ee30d8bc919ae80800000000000000
+      internalID: -8166968087224783253
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Desk(test)_0: -2692087322038133400
+      Desk_day_0: -8166968087224783253
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

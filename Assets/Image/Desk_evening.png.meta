@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2bf9e84255d1bf04eb25129e32785f90
+guid: f9387db9396e0124f8fbd26026bbd68c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7849865098893677315
-    second: Hisyo_2_0
+      213: 3438314333821522277
+    second: Desk_evening_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Hisyo_2_0
+      name: Desk_evening_0
       rect:
         serializedVersion: 2
-        x: 30
+        x: 0
         y: 0
-        width: 511
-        height: 976
+        width: 1920
+        height: 788
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 3035b4297b250fc60800000000000000
-      internalID: 7849865098893677315
+      spriteID: 561d09d6ba857bf20800000000000000
+      internalID: 3438314333821522277
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Hisyo_2_0: 7849865098893677315
+      Desk_evening_0: 3438314333821522277
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
