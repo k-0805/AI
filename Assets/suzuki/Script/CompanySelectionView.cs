@@ -67,7 +67,7 @@ public class CompanySelectionView : MonoBehaviour
 
 			FadeController.Instance.FadeOut(() =>
 			{
-				SceneManager.LoadScene("ED test");
+				SceneManager.LoadScene("ikihuji");
 				FadeController.Instance.FadeIn();
 			});
 
