@@ -18,8 +18,6 @@ public class CompanySelectionView : MonoBehaviour
 	public TurnManager turnManager;
 
 	public TMP_Text turnText;
-	public int currentTurn = 1;
-	public int maxTurn = 3;
 
 	public bool isInteractionLocked = false;
 
@@ -74,7 +72,7 @@ public class CompanySelectionView : MonoBehaviour
 		randomizer.MarkAsUsed(data);
 
 		// ★実利益をスコアに加算
-		scoreManager.AddScore(data.actualProfit, currentTurn - 1);
+		scoreManager.AddScore(data.actualProfit, turnManager.currentTurn - 1);
 
 		// 結果パネル表示
 		resultPanel.ShowResult(data);

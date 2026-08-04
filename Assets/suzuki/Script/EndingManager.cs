@@ -85,9 +85,9 @@ public class EndingManager : MonoBehaviour
 			string total = NumberFormatter.FormatJapaneseNumber(scoreManager.totalScore);
 
 			resultText.text =
-				$"1ターン目利益：{turn1} 円\n" +
-				$"2ターン目利益：{turn2} 円\n" +
-				$"3ターン目利益：{turn3} 円\n\n" +
+				$"1ターン目利益：{turn1}円\n" +
+				$"2ターン目利益：{turn2}円\n" +
+				$"3ターン目利益：{turn3}円\n\n" +
 				$"総利益：{total} 円";
 
 			retryButton.gameObject.SetActive(true);
