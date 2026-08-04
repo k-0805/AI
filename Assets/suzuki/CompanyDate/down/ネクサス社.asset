@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d884c084b653d843abef412500fec28, type: 3}
+  m_Name: "\u30CD\u30AF\u30B5\u30B9\u793E"
+  m_EditorClassIdentifier: Assembly-CSharp::CompanyData
+  companyName: "\u30CD\u30AF\u30B5\u30B9\u793E"
+  performance: "\u666E\u901A"
+  reputationStars: 4
+  secretaryreaction: "\u666E\u901A"
+  expectedProfit: 85000000
+  actualProfit: 80000000
+  secretaryComment: "\u696D\u7E3E\u30FB\u8A55\u5224\u3068\u3082\u306B\u5B89\u5B9A\u3057\u305F\u200B\u4F01\u696D\u3067\u3059\u304C\u3001\r\n\u200B\u5E02\u5834\u306E\u200B\u5909\u5316\u3092\u200B\u8003\u3048\u308B\u3068\u200B\u614E\u91CD\u306A\u200B\u5224\u65AD\u304C\u200B\u5FC5\u8981\u3067\u3059\u3002"
+  tradeDescription: "\u5E02\u5834\u306E\u200B\u9700\u8981\u304C\u200B\u6025\u6FC0\u306B\u200B\u6E1B\u5C11\u3057\u3001\n\u4E88\u60F3\u3057\u3066\u3044\u305F\u7A0B\u306E\u5229\u76CA\u306F\u5F97\u3089\u308C\u306A\u304B\u3063\u305F\u3002"
+  secretaryMood: 1

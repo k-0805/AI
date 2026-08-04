@@ -9,36 +9,46 @@ public class ConfirmationWindow : MonoBehaviour
     public Button cancelButton;
 
     private CompanyData currentData;
-    private CompanySelectionView selectionView;
+    private CompanySelectionView selectionView; 
+    public SecretaryController secretaryController;
+	public TMP_Text secretaryMessageText;
 
-    public void Initialize(CompanySelectionView view)
+	public void Initialize(CompanySelectionView view)
     {
         selectionView = view;
     }
 
-    public void Show(CompanyData data)
-    {
-        currentData = data;
-        companyNameText.text = $"{data.companyName}";
-        gameObject.SetActive(true);
-    }
+	public void Show(CompanyData data)
+	{
+		currentData = data;
 
-    public void Hide()
+		companyNameText.text = $"{data.companyName}";
+
+		// ★ 秘書の表情とメッセージを mood に応じて切り替え
+		secretaryController.SetMood(data.secretaryMood);
+
+		gameObject.SetActive(true);
+	}
+
+	public void Hide()
     {
         gameObject.SetActive(false);
     }
 
     void Start()
     {
-        confirmButton.onClick.AddListener(() =>
-        {
-            selectionView.OnCompanyConfirmed(currentData);
-            Hide();
-        });
+		confirmButton.onClick.AddListener(() =>
+		{
+			selectionView.OnCompanyConfirmed(currentData);
+			secretaryController.ResetToDefault();
+			Hide();
+		});
 
-        cancelButton.onClick.AddListener(() =>
-        {
-            Hide();
-        });
-    }
+		cancelButton.onClick.AddListener(() =>
+		{
+			secretaryController.ResetToDefault();
+			Hide();
+		});
+
+	}
 }
