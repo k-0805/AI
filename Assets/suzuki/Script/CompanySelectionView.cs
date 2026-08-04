@@ -11,6 +11,7 @@ public class CompanySelectionView : MonoBehaviour
 	public ResultPanel resultPanel;
 	public CompanyRandomizer randomizer;   // ★追加：抽選専用クラス
 	public ScoreManager scoreManager;
+	public GameObject MainUi;
 
 	public int currentTurn = 1;
 	public int maxTurn = 3;
@@ -52,19 +53,29 @@ public class CompanySelectionView : MonoBehaviour
 	// ★結果パネルを閉じた時
 	public void OnResultClosed()
 	{
-		currentTurn++;
-
-		if (currentTurn > maxTurn)
+		// ★ 次がゲーム終了かどうかを先に判定
+		if (currentTurn >= maxTurn)
 		{
 			Debug.Log("ゲーム終了！");
+			messageWindow.HideMessage();
+			MainUi.SetActive(false);
+			// ★ 3ターン目のカードを消す
+			foreach (var card in cards)
+			{
+				card.gameObject.SetActive(false);
+			}
+
 			FadeController.Instance.FadeOut(() =>
 			{
-				SceneManager.LoadScene("ikihuji");
-
+				SceneManager.LoadScene("ED test");
 				FadeController.Instance.FadeIn();
 			});
+
 			return;
 		}
+
+		// ★ ゲーム続行時のみターンを進める
+		currentTurn++;
 
 		UpdateTurnText();
 		NextTurn();

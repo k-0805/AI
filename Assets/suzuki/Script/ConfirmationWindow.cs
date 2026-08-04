@@ -19,7 +19,7 @@ public class ConfirmationWindow : MonoBehaviour
     public void Show(CompanyData data)
     {
         currentData = data;
-        companyNameText.text = $"{data.companyName} と取引しますか？";
+        companyNameText.text = $"{data.companyName}";
         gameObject.SetActive(true);
     }
 

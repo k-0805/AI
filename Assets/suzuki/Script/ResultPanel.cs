@@ -34,22 +34,28 @@ public class ResultPanel : MonoBehaviour
 	{
 		messageWindowButton.onClick.AddListener(() =>
 		{
-			// 結果パネルが閉じている時は無視
 			if (!gameObject.activeSelf)
 				return;
 
 			if (step == 0)
 			{
-				// ★ 前の文を消して利益だけ表示する
-				resultText.text = $"利益は {currentData.actualProfit} 円でした！";
+				// ★ 最初の文 → 取引の様子へ
+				resultText.text = currentData.tradeDescription;
 				step = 1;
 			}
 			else if (step == 1)
 			{
+				// ★ 取引の様子 → 利益表示へ
+				string formattedProfit = NumberFormatter.FormatJapaneseNumber(currentData.actualProfit);
+				resultText.text = $"利益は{formattedProfit}円でした！";
+				step = 2;
+			}
+			else if (step == 2)
+			{
 				// ★ 終了して次のターンへ
 				gameObject.SetActive(false);
 				selectionView.OnResultClosed();
-				step = 2;
+				step = 3;
 			}
 		});
 	}

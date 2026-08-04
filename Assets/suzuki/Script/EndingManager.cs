@@ -4,16 +4,16 @@ using TMPro;
 
 public class EndingManager : MonoBehaviour
 {
-	public Image endingImage;
-	public Sprite goodEndingSprite;
-	public Sprite normalEndingSprite;
-	public Sprite badEndingSprite;
+	public GameObject goodEndingImage;
+	public GameObject normalEndingImage;
+	public GameObject badEndingImage;
 
 	public TMP_Text messageText;
 	public TMP_Text resultText;
 
 	public Button retryButton;
 	public Button titleButton;
+	public Button messageClickButton;
 
 	private ScoreManager scoreManager;
 
@@ -28,43 +28,46 @@ public class EndingManager : MonoBehaviour
 		// ★ 最初の共通メッセージ
 		messageText.text = "今回の取引の結果は…";
 
-		// ボタンはまだ非表示
+		// ★ 全エンディング画像を非表示にして待機
+		goodEndingImage.SetActive(false);
+		normalEndingImage.SetActive(false);
+		badEndingImage.SetActive(false);
+
 		retryButton.gameObject.SetActive(false);
 		titleButton.gameObject.SetActive(false);
 
-		// クリックで進行
-		messageText.GetComponent<Button>().onClick.AddListener(OnClickProgress);
+		messageClickButton.onClick.AddListener(OnClickProgress);
 	}
 
 	void OnClickProgress()
 	{
 		if (step == 0)
 		{
-			// ★ スコアに応じてエンディング画像を切り替え
 			int score = scoreManager.totalScore;
 
-			if (score >= 100)
-				endingImage.sprite = normalEndingSprite;
-			else
-				endingImage.sprite = badEndingSprite;
-			/*if (score >= 200)
-				endingImage.sprite = goodEndingSprite;
+			// ★ スコアに応じて該当する画像だけ表示
+			if (score >= 200)
+				goodEndingImage.SetActive(true);
 			else if (score >= 100)
-				endingImage.sprite = normalEndingSprite;
+				normalEndingImage.SetActive(true);
 			else
-				endingImage.sprite = badEndingSprite;*/
+				badEndingImage.SetActive(true);
 
 			messageText.text = "最終結果は…";
 			step = 1;
 		}
 		else if (step == 1)
 		{
-			// ★ 最終結果を表示
+			string turn1 = NumberFormatter.FormatJapaneseNumber(scoreManager.turnProfits[0]);
+			string turn2 = NumberFormatter.FormatJapaneseNumber(scoreManager.turnProfits[1]);
+			string turn3 = NumberFormatter.FormatJapaneseNumber(scoreManager.turnProfits[2]);
+			string total = NumberFormatter.FormatJapaneseNumber(scoreManager.totalScore);
+
 			resultText.text =
-				$"1ターン目利益：{scoreManager.turnProfits[0]} 円\n" +
-				$"2ターン目利益：{scoreManager.turnProfits[1]} 円\n" +
-				$"3ターン目利益：{scoreManager.turnProfits[2]} 円\n\n" +
-				$"総利益：{scoreManager.totalScore} 円";
+				$"1ターン目利益：{turn1} 円\n" +
+				$"2ターン目利益：{turn2} 円\n" +
+				$"3ターン目利益：{turn3} 円\n\n" +
+				$"総利益：{total} 円";
 
 			retryButton.gameObject.SetActive(true);
 			titleButton.gameObject.SetActive(true);

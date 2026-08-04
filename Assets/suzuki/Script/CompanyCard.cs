@@ -30,7 +30,7 @@ public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 		resultPanel = result;
 		selectionView = view;        // ← 追加
 	}
-
+	
 	public void SetData(CompanyData data)
 	{
 		currentData = data;
@@ -38,9 +38,11 @@ public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 		nameText.text = data.companyName;
 		performanceText.text = $"業績: {data.performance}";
 		reputationLabel.text = "評判：";
-		profitText.text = $"予想利益: {data.expectedProfit}";
 
-		// ★ 評価の星を画像で表示する
+		// ★ CompanyCard のフォーマッタを使う
+		string formatted = NumberFormatter.FormatJapaneseNumber(data.expectedProfit);
+		profitText.text = $"予想利益:{formatted}";
+
 		UpdateStarIcons(data.reputationStars);
 	}
 

@@ -36,7 +36,10 @@ public class ScoreManager : MonoBehaviour
 	public void UpdateScoreText()
 	{
 		if (scoreText != null)
-			scoreText.text = $"スコア: {totalScore}";
+		{
+			string formatted = NumberFormatter.FormatJapaneseNumber(totalScore);
+			scoreText.text = $"スコア:{formatted}";
+		}
 	}
 
 	// ★ 最終リザルト後にリセットしたい場合
