@@ -20,19 +20,28 @@ public class FadeController : MonoBehaviour
 
 		Instance = this;
 
-		// ★ シーンを跨いでも消えない
-		DontDestroyOnLoad(gameObject);
 	}
 
 	public void FadeIn(System.Action onComplete = null)
-	{
-		StartCoroutine(Fade(1, 0, onComplete));
-	}
+    {
+        // ★ フェード開始時に必ず表示状態にする
+        fadeImage.gameObject.SetActive(true);
 
-	public void FadeOut(System.Action onComplete = null)
-	{
-		StartCoroutine(Fade(0, 1, onComplete));
-	}
+        StartCoroutine(Fade(1, 0, () =>
+        {
+            // ★ 完全に透明になったら非表示にする
+            fadeImage.gameObject.SetActive(false);
+            onComplete?.Invoke();
+        }));
+    }
+
+    public void FadeOut(System.Action onComplete = null)
+    {
+        // ★ フェード開始時に必ず表示状態にする
+        fadeImage.gameObject.SetActive(true);
+
+        StartCoroutine(Fade(0, 1, onComplete));
+    }
 
 	private IEnumerator Fade(float start, float end, System.Action onComplete)
 	{

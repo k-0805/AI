@@ -5,7 +5,12 @@ public class TitleController : MonoBehaviour
 {
     public void Buttonstart()
     {
-        SceneManager.LoadScene("Main");
+        FadeController.Instance.FadeOut(() =>
+{
+    SceneManager.LoadScene("Main");
+    FadeController.Instance.FadeIn();
+});
+        
     }
 
     public void gameend()
