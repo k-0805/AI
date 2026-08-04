@@ -14,18 +14,24 @@ public class CompanySelectionView : MonoBehaviour
 	public GameObject MainUi;
 
 	public SecretaryController secretaryController;
+	public TurnStartPanelController turnStartPanelController;
+	public TurnManager turnManager;
 
+	public TMP_Text turnText;
 	public int currentTurn = 1;
 	public int maxTurn = 3;
-	public TMP_Text turnText;
+
+	public bool isInteractionLocked = false;
 
 	void Start()
 	{
 		confirmationWindow.Initialize(this);
 		resultPanel.Initialize(this);
 
-		UpdateTurnText();
-		NextTurn();
+		turnManager.OnTurnChanged += HandleTurnChanged;
+		turnManager.OnGameFinished += HandleGameFinished;
+
+		turnManager.StartGame();
 	}
 
 	public void OnCardHover(CompanyCard card)
@@ -44,6 +50,22 @@ public class CompanySelectionView : MonoBehaviour
 			secretaryController.ResetToDefault();
 		}
 	}
+	void SetCardsForTurn()
+	{
+		var selected = randomizer.GetNextSelection();
+
+		for (int i = 0; i < cards.Length; i++)
+		{
+			cards[i].Initialize(messageWindow, confirmationWindow, resultPanel, this);
+			cards[i].SetData(selected[i]);
+		}
+	}
+
+	void HandleTurnChanged(int turn)
+	{
+		turnText.text = $"ターン: {turn}";
+		SetCardsForTurn();   // ← これが正しい
+	}
 
 	// ★企業を選んだ時
 	public void OnCompanyConfirmed(CompanyData data)
@@ -59,51 +81,26 @@ public class CompanySelectionView : MonoBehaviour
 	}
 
 	// ★結果パネルを閉じた時
+	void HandleGameFinished()
+	{
+		Debug.Log("ゲーム終了！");
+		messageWindow.HideMessage();
+		MainUi.SetActive(false);
+
+		foreach (var card in cards)
+		{
+			card.gameObject.SetActive(false);
+		}
+
+		FadeController.Instance.FadeOut(() =>
+		{
+			SceneManager.LoadScene("ikihuji");
+			FadeController.Instance.FadeIn();
+		});
+	}
 	public void OnResultClosed()
 	{
-		// ★ 次がゲーム終了かどうかを先に判定
-		if (currentTurn >= maxTurn)
-		{
-			Debug.Log("ゲーム終了！");
-			messageWindow.HideMessage();
-			MainUi.SetActive(false);
-			// ★ 3ターン目のカードを消す
-			foreach (var card in cards)
-			{
-				card.gameObject.SetActive(false);
-			}
-
-			FadeController.Instance.FadeOut(() =>
-			{
-				SceneManager.LoadScene("ikihuji");
-				FadeController.Instance.FadeIn();
-			});
-
-			return;
-		}
-
-		// ★ ゲーム続行時のみターンを進める
-		currentTurn++;
-
-		UpdateTurnText();
-		NextTurn();
+		turnManager.NextTurn();
 	}
 
-	// ★ターン数表示
-	void UpdateTurnText()
-	{
-		turnText.text = $"ターン: {currentTurn}";
-	}
-
-	// ★抽選してカードにセット
-	public void NextTurn()
-	{
-		var selected = randomizer.GetNextSelection();
-
-		for (int i = 0; i < cards.Length; i++)
-		{
-			cards[i].Initialize(messageWindow, confirmationWindow, resultPanel, this);
-			cards[i].SetData(selected[i]);
-		}
-	}
 }
