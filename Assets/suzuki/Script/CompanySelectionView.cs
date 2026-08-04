@@ -42,7 +42,7 @@ public class CompanySelectionView : MonoBehaviour
 		randomizer.MarkAsUsed(data);
 
 		// ★実利益をスコアに加算
-		scoreManager.AddScore(data.actualProfit);
+		scoreManager.AddScore(data.actualProfit, currentTurn - 1);
 
 		// 結果パネル表示
 		resultPanel.ShowResult(data);
@@ -56,6 +56,7 @@ public class CompanySelectionView : MonoBehaviour
 		if (currentTurn > maxTurn)
 		{
 			Debug.Log("ゲーム終了！");
+			//UnityEngine.SceneManagement.SceneManager.LoadScene("EndingScene");
 			return;
 		}
 
