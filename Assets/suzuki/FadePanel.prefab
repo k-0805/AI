@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 6139747223503095269}
   - component: {fileID: 7073635403764538043}
   - component: {fileID: 8887986223406457346}
-  - component: {fileID: 1758158404794199220}
   m_Layer: 5
   m_Name: FadePanel
   m_TagString: Untagged
@@ -104,20 +103,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &1758158404794199220
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1964036504595929427}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 409c94e92be7b13478242fa8376e217d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FadeController
-  fadeImage: {fileID: 2069467143047744848}
-  fadeDuration: 1
 --- !u!1 &3495856200214464401
 GameObject:
   m_ObjectHideFlags: 0
