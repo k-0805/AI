@@ -13,10 +13,11 @@ public class CompanySelectionView : MonoBehaviour
 	public ScoreManager scoreManager;
 	public GameObject MainUi;
 
+	public SecretaryController secretaryController;
+
 	public int currentTurn = 1;
 	public int maxTurn = 3;
 	public TMP_Text turnText;
-	private bool isHoveringCard = false;
 
 	void Start()
 	{
@@ -26,14 +27,21 @@ public class CompanySelectionView : MonoBehaviour
 		UpdateTurnText();
 		NextTurn();
 	}
-	public void OnCardHover(bool hover)
-	{
-		isHoveringCard = hover;
 
-		if (!isHoveringCard)
+	public void OnCardHover(CompanyCard card)
+	{
+		if (card != null)
 		{
-			// ★ カーソルがどのカードにも乗っていない時だけ案内メッセージを表示
-			messageWindow.ShowMessage("取引相手を選んでください");
+			// ★ カードの評価値を取得して秘書表情を変える
+			secretaryController.SetMood(card.data.secretaryMood);
+
+			// ★ ホバー時だけメッセージを変える
+			messageWindow.ShowMessage(card.data.secretaryComment);
+		}
+		else
+		{
+			// ★ カーソルが離れたら表情だけ戻す
+			secretaryController.ResetToDefault();
 		}
 	}
 

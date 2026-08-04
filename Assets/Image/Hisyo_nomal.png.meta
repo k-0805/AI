@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 86825a805ece548488bb3d145b0a8d94
+guid: cb1586464162692479f3206f1bd0bef0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8152753359710251302
-    second: Hisyo(test)_0
+      213: 238264068974047088
+    second: Hisyo_nomal_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Hisyo(test)_0
+      name: Hisyo_nomal_0
       rect:
         serializedVersion: 2
-        x: 9
+        x: 28
         y: 0
-        width: 513
-        height: 977
+        width: 514
+        height: 978
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 629e6ea4cf5642170800000000000000
-      internalID: 8152753359710251302
+      spriteID: 07fefe988eb7e4300800000000000000
+      internalID: 238264068974047088
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Hisyo(test)_0: 8152753359710251302
+      Hisyo_nomal_0: 238264068974047088
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

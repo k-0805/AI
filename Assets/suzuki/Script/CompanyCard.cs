@@ -3,15 +3,18 @@ using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
+public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
 	public TMP_Text nameText;
 	public TMP_Text performanceText;
+	public TMP_Text secretaryreaction;
 	public TMP_Text reputationLabel;
 	public TMP_Text reputationText;
 	public TMP_Text profitText;
 	public Transform reputationStarsContainer;
 	public Sprite starSprite;
+
+	public CompanyData data;
 
 	private CompanyData currentData;
 	private SecretaryMessageWindow messageWindow;
@@ -30,16 +33,18 @@ public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 		resultPanel = result;
 		selectionView = view;        // ← 追加
 	}
-	
+
 	public void SetData(CompanyData data)
 	{
+		this.data = data;   // ★これが必須！
+
 		currentData = data;
 
 		nameText.text = data.companyName;
 		performanceText.text = $"業績: {data.performance}";
 		reputationLabel.text = "評判：";
+		secretaryreaction.text = $"秘書の評価:{data.secretaryreaction}";
 
-		// ★ CompanyCard のフォーマッタを使う
 		string formatted = NumberFormatter.FormatJapaneseNumber(data.expectedProfit);
 		profitText.text = $"予想利益:{formatted}";
 
@@ -69,21 +74,18 @@ public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 		}
 	}
 
+	public void Initialize(CompanySelectionView view)
+	{
+		selectionView = view;
+	}
+
 	public void OnPointerEnter(PointerEventData eventData)
 	{
-		messageWindow.ShowMessage(currentData.secretaryComment);
-		selectionView.OnCardHover(true);   // ← 追加
+		selectionView.OnCardHover(this);
 	}
 
 	public void OnPointerExit(PointerEventData eventData)
 	{
-		messageWindow.HideMessage();
-		selectionView.OnCardHover(false);  // ← 追加
+		selectionView.OnCardHover(null);
 	}
-
-	public void OnPointerClick(PointerEventData eventData)
-	{
-		confirmationWindow.Show(currentData);
-	}
-
 }
