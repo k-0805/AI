@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
 	public TMP_Text nameText;
 	public TMP_Text performanceText;
@@ -73,12 +73,10 @@ public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 			starObj.transform.SetParent(reputationStarsContainer, false);
 		}
 	}
-
-	public void Initialize(CompanySelectionView view)
+	public void OnPointerClick(PointerEventData eventData)
 	{
-		selectionView = view;
+		confirmationWindow.Show(currentData);
 	}
-
 	public void OnPointerEnter(PointerEventData eventData)
 	{
 		selectionView.OnCardHover(this);
