@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CompanySelectionView : MonoBehaviour
 {
@@ -56,7 +57,12 @@ public class CompanySelectionView : MonoBehaviour
 		if (currentTurn > maxTurn)
 		{
 			Debug.Log("ゲーム終了！");
-			//UnityEngine.SceneManagement.SceneManager.LoadScene("EndingScene");
+			FadeController.Instance.FadeOut(() =>
+			{
+				SceneManager.LoadScene("ikihuji");
+
+				FadeController.Instance.FadeIn();
+			});
 			return;
 		}
 
