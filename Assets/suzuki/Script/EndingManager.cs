@@ -37,6 +37,7 @@ public class EndingManager : MonoBehaviour
 	void Start()
 	{
 		scoreManager = ScoreManager.Instance;
+		AudioManager.Instance.PlayBGM(AudioManager.Instance.resultBgm, 0.4f);
 
 		// 最初は非表示
 		messageText.gameObject.SetActive(false);
