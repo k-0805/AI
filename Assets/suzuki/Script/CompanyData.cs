@@ -21,4 +21,5 @@ public class CompanyData : ScriptableObject
 		Low
 	}
 	public SecretaryMood secretaryMood;
+	public Sprite companyImage;
 }
