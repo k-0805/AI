@@ -99,18 +99,27 @@ public class EndingManager : MonoBehaviour
 			int score = scoreManager.totalScore;
 
 			if (score >= 200)
+			{
+				AudioManager.Instance.PlaySE(AudioManager.Instance.happySe);
 				messageText.text = goodEndingMessage;
+			}
 			else if (score >= 100)
+			{
+				AudioManager.Instance.PlaySE(AudioManager.Instance.neutralSe);
 				messageText.text = normalEndingMessage;
+			}
 			else
+			{
+				AudioManager.Instance.PlaySE(AudioManager.Instance.sadSe);
 				messageText.text = badEndingMessage;
-
+			}
 			step = 2;
 		}
 		else if (step == 2)
 		{
 			// ★ 結果表示段階
 			resultText.gameObject.SetActive(true);
+			AudioManager.Instance.PlaySE(AudioManager.Instance.clickSe);
 
 			string turn1 = NumberFormatter.FormatJapaneseNumber(scoreManager.turnProfits[0]);
 			string turn2 = NumberFormatter.FormatJapaneseNumber(scoreManager.turnProfits[1]);
