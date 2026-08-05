@@ -13,6 +13,7 @@ public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 	public TMP_Text profitText;
 	public Transform reputationStarsContainer;
 	public Sprite starSprite;
+	public Image companyImageUI;
 
 	public CompanyData data;
 
@@ -36,8 +37,7 @@ public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
 	public void SetData(CompanyData data)
 	{
-		this.data = data;   // ★これが必須！
-
+		this.data = data;
 		currentData = data;
 
 		nameText.text = data.companyName;
@@ -49,6 +49,12 @@ public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 		profitText.text = $"予想利益:{formatted}";
 
 		UpdateStarIcons(data.reputationStars);
+
+		// ★ 追加：企業画像をセット
+		if (companyImageUI != null)
+		{
+			companyImageUI.sprite = data.companyImage;
+		}
 	}
 
 	private void UpdateStarIcons(int starCount)
