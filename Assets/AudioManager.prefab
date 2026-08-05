@@ -308,7 +308,7 @@ MonoBehaviour:
   seSource: {fileID: 5882362999267185355}
   titleBgm: {fileID: 8300000, guid: b3d3f5f484ecc224098c76ed85357356, type: 3}
   mainBgm: {fileID: 8300000, guid: 259c4875a6ca6494889106f295041b0a, type: 3}
-  resultBgm: {fileID: 0}
+  resultBgm: {fileID: 8300000, guid: 074c804d4a3fe75468e9bd2881a692ee, type: 3}
   clickSe: {fileID: 8300000, guid: edf226a8ef32ee443b1f5561a749e85c, type: 3}
   textSe: {fileID: 8300000, guid: 4ee5958a298d2c24e83f8f7349d066f4, type: 3}
   hoverSe: {fileID: 8300000, guid: b6242917a7ab5a74d9d7fc4377c64325, type: 3}
