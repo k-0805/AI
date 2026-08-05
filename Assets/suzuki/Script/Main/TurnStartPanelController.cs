@@ -73,6 +73,7 @@ public class TurnStartPanelController : MonoBehaviour
 	/// </summary>
 	public void OnClickPanel()
 	{
+		AudioManager.Instance.PlaySE(AudioManager.Instance.clickSe);
 		if (!isShowing) return;
 
 		isShowing = false; // ShowRoutine の待機を解除

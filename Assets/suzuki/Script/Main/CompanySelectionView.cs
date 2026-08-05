@@ -38,6 +38,7 @@ public class CompanySelectionView : MonoBehaviour
 
 		if (card != null)
 		{
+			AudioManager.Instance.PlaySE(AudioManager.Instance.hoverSe);
 			// ★ カードの評価値を取得して秘書表情を変える
 			secretaryController.SetMood(card.data.secretaryMood);
 

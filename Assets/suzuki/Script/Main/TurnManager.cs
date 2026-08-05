@@ -14,6 +14,7 @@ public class TurnManager : MonoBehaviour
 		currentTurn = 1;
 		OnTurnChanged?.Invoke(currentTurn);
 		ScoreManager.Instance.ResetScore();
+		AudioManager.Instance.PlayBGM(AudioManager.Instance.mainBgm, 0.4f);
 	}
 
 	public void NextTurn()

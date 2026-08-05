@@ -100,6 +100,7 @@ public class CompanyCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 		if (selectionView == null) return;
 		if (selectionView.isInteractionLocked) return;   // ★ 共通ロック
 
+		AudioManager.Instance.PlaySE(AudioManager.Instance.openPanelSe);
 		confirmationWindow.Show(currentData);
 	}
 

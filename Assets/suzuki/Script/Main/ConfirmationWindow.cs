@@ -40,6 +40,7 @@ public class ConfirmationWindow : MonoBehaviour
 	{
 		confirmButton.onClick.AddListener(() =>
 		{
+			AudioManager.Instance.PlaySE(AudioManager.Instance.clickSe);
 			selectionView.OnCompanyConfirmed(currentData);
 			secretaryController.ResetToDefault();
 			Hide();
@@ -47,6 +48,7 @@ public class ConfirmationWindow : MonoBehaviour
 
 		cancelButton.onClick.AddListener(() =>
 		{
+			AudioManager.Instance.PlaySE(AudioManager.Instance.clickSe);
 			secretaryController.ResetToDefault();
 			Hide();
 		});
