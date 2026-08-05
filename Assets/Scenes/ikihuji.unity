@@ -769,9 +769,9 @@ MonoBehaviour:
   retryButton: {fileID: 2009717547}
   titleButton: {fileID: 1616995553}
   messageClickButton: {fileID: 525224079}
-  goodEndingMessage: 
-  normalEndingMessage: 
-  badEndingMessage: 
+  goodEndingMessage: "\u30B0\u30C3\u30C9\u30A8\u30F3\u30C9"
+  normalEndingMessage: "\u30CE\u30FC\u30DE\u30EB\u30A8\u30F3\u30C9"
+  badEndingMessage: "\u30D0\u30C3\u30C9\u30A8\u30F3\u30C9"
 --- !u!4 &918882035
 Transform:
   m_ObjectHideFlags: 0

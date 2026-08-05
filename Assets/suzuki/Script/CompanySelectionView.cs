@@ -14,6 +14,7 @@ public class CompanySelectionView : MonoBehaviour
 	public GameObject MainUi;
 
 	public SecretaryController secretaryController;
+	public TurnStartPanelController turnStartPanelController;
 	public TurnManager turnManager;
 
 	public TMP_Text turnText;
@@ -22,8 +23,6 @@ public class CompanySelectionView : MonoBehaviour
 
 	void Start()
 	{
-		scoreManager = ScoreManager.Instance;  // ★ 必須
-
 		confirmationWindow.Initialize(this);
 		resultPanel.Initialize(this);
 
@@ -39,11 +38,15 @@ public class CompanySelectionView : MonoBehaviour
 
 		if (card != null)
 		{
+			// ★ カードの評価値を取得して秘書表情を変える
 			secretaryController.SetMood(card.data.secretaryMood);
+
+			// ★ ホバー時だけメッセージを変える
 			messageWindow.ShowMessage(card.data.secretaryComment);
 		}
 		else
 		{
+			// ★ カーソルが離れたら表情だけ戻す
 			secretaryController.ResetToDefault();
 		}
 	}
