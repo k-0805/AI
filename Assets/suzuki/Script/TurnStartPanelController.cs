@@ -41,9 +41,15 @@ public class TurnStartPanelController : MonoBehaviour
 	IEnumerator ShowRoutine()
 	{
 		isShowing = true;
-		panelCanvasGroup.blocksRaycasts = true;
 
+		// フェード中はクリック無効
+		panelCanvasGroup.blocksRaycasts = false;
+
+		// フェードイン
 		yield return Fade(0f, 1f);
+
+		// フェード完了後にクリック有効化
+		panelCanvasGroup.blocksRaycasts = true;
 
 		float timer = 0f;
 		while (timer < autoHideTime && isShowing)
@@ -52,14 +58,13 @@ public class TurnStartPanelController : MonoBehaviour
 			yield return null;
 		}
 
+		// フェードアウト
 		yield return Fade(1f, 0f);
 
 		panelCanvasGroup.blocksRaycasts = false;
 		isShowing = false;
 
-		// ★ 入力ロック解除
 		selectionView.UnlockInteraction();
-
 		gameObject.SetActive(false);
 	}
 
