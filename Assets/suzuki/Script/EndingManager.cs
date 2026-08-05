@@ -18,6 +18,7 @@ public class EndingManager : MonoBehaviour
 
 	public TMP_Text messageText;
 	public TMP_Text resultText;
+	public GameObject resultTextback;
 
 	public Button retryButton;
 	public Button titleButton;
@@ -42,6 +43,7 @@ public class EndingManager : MonoBehaviour
 		// 最初は非表示
 		messageText.gameObject.SetActive(false);
 		resultText.gameObject.SetActive(false);
+		resultTextback.gameObject.SetActive(false);
 		retryButton.gameObject.SetActive(false);
 		titleButton.gameObject.SetActive(false);
 
@@ -119,7 +121,8 @@ public class EndingManager : MonoBehaviour
 		else if (step == 2)
 		{
 			// ★ 結果表示段階
-			resultText.gameObject.SetActive(true);
+			resultText.gameObject.SetActive(true); 
+			resultTextback.gameObject.SetActive(true);
 			AudioManager.Instance.PlaySE(AudioManager.Instance.clickSe);
 
 			string turn1 = NumberFormatter.FormatJapaneseNumber(scoreManager.turnProfits[0]);
