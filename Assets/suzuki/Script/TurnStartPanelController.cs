@@ -1,45 +1,87 @@
 using UnityEngine;
-using TMPro;
 using UnityEngine.UI;
-using System;
+using TMPro;
+using System.Collections;
 
 public class TurnStartPanelController : MonoBehaviour
 {
-	[Header("UI")]
-	public GameObject panel;
-	public TMP_Text turnText;
-	public Button closeButton;
+	[Header("UI References")]
+	public CanvasGroup panelCanvasGroup;   // パネルのフェード用
+	public TextMeshProUGUI turnText;       // 「○ターン目」表示
+	public float autoHideTime = 2.0f;      // 自動で消えるまでの時間
+	public float fadeDuration = 0.5f;      // フェード時間
 
-	[Header("Other")]
 	public CompanySelectionView selectionView;
 
-	private Action onFinished;
+	private bool isShowing = false;
 
-	public void ShowTurnStart(int turnNumber, Action finishedCallback)
+	void Start()
 	{
-		Debug.Log("ShowTurnStart 呼ばれた");
-
-		selectionView.isInteractionLocked = true;
-		onFinished = finishedCallback;
-
-		// パネルを最前面へ
-		panel.transform.SetAsLastSibling();
-
-		panel.SetActive(true);
-		turnText.text = $"{turnNumber}ターン目";
-
-		// ボタンイベントを安全に登録
-		closeButton.onClick.RemoveAllListeners();
-		closeButton.onClick.AddListener(() => OnCloseButtonPressed());
+		// 最初は非表示
+		panelCanvasGroup.alpha = 0f;
+		panelCanvasGroup.blocksRaycasts = false;
 	}
 
-	private void OnCloseButtonPressed()
+	/// <summary>
+	/// ターン開始時に呼ばれる
+	/// </summary>
+	public void ShowTurn(int turnNumber)
 	{
-		Debug.Log("ボタン押した");
+		gameObject.SetActive(true);
 
-		panel.SetActive(false);
-		selectionView.isInteractionLocked = false;
+		// ★ 入力ロック
+		selectionView.LockInteraction();
 
-		onFinished?.Invoke();
+		turnText.text = $"{turnNumber}ターン目";
+
+		StopAllCoroutines();
+		StartCoroutine(ShowRoutine());
+	}
+
+	IEnumerator ShowRoutine()
+	{
+		isShowing = true;
+		panelCanvasGroup.blocksRaycasts = true;
+
+		yield return Fade(0f, 1f);
+
+		float timer = 0f;
+		while (timer < autoHideTime && isShowing)
+		{
+			timer += Time.deltaTime;
+			yield return null;
+		}
+
+		yield return Fade(1f, 0f);
+
+		panelCanvasGroup.blocksRaycasts = false;
+		isShowing = false;
+
+		// ★ 入力ロック解除
+		selectionView.UnlockInteraction();
+
+		gameObject.SetActive(false);
+	}
+
+	/// <summary>
+	/// クリックで閉じる
+	/// </summary>
+	public void OnClickPanel()
+	{
+		if (!isShowing) return;
+
+		isShowing = false; // ShowRoutine の待機を解除
+	}
+
+	IEnumerator Fade(float from, float to)
+	{
+		float t = 0f;
+		while (t < fadeDuration)
+		{
+			t += Time.deltaTime;
+			panelCanvasGroup.alpha = Mathf.Lerp(from, to, t / fadeDuration);
+			yield return null;
+		}
+		panelCanvasGroup.alpha = to;
 	}
 }

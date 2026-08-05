@@ -14,7 +14,6 @@ public class CompanySelectionView : MonoBehaviour
 	public GameObject MainUi;
 
 	public SecretaryController secretaryController;
-	public TurnStartPanelController turnStartPanelController;
 	public TurnManager turnManager;
 
 	public TMP_Text turnText;
@@ -34,20 +33,19 @@ public class CompanySelectionView : MonoBehaviour
 
 	public void OnCardHover(CompanyCard card)
 	{
+		if (isInteractionLocked) return; // ★追加
+
 		if (card != null)
 		{
-			// ★ カードの評価値を取得して秘書表情を変える
 			secretaryController.SetMood(card.data.secretaryMood);
-
-			// ★ ホバー時だけメッセージを変える
 			messageWindow.ShowMessage(card.data.secretaryComment);
 		}
 		else
 		{
-			// ★ カーソルが離れたら表情だけ戻す
 			secretaryController.ResetToDefault();
 		}
 	}
+
 	void SetCardsForTurn()
 	{
 		var selected = randomizer.GetNextSelection();
@@ -99,6 +97,15 @@ public class CompanySelectionView : MonoBehaviour
 	public void OnResultClosed()
 	{
 		turnManager.NextTurn();
+	}
+	public void LockInteraction()
+	{
+		isInteractionLocked = true;
+	}
+
+	public void UnlockInteraction()
+	{
+		isInteractionLocked = false;
 	}
 
 }
