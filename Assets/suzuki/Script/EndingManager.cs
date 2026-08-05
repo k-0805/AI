@@ -68,13 +68,13 @@ public class EndingManager : MonoBehaviour
 		int score = scoreManager.totalScore;
 
 		// 画像と秘書を表示
-		if (score >= 200)
+		if (score >= 200000000)
 		{
 			goodEndingImage.SetActive(true);
 			goodEndhisyo.SetActive(true);
 			goodEndsyatyo.SetActive(true);
 		}
-		else if (score >= 100)
+		else if (score >= 130000000)
 		{
 			normalEndingImage.SetActive(true);
 			normalEndhisyo.SetActive(true);
@@ -99,12 +99,12 @@ public class EndingManager : MonoBehaviour
 			// ★ エンディング専用メッセージ表示段階
 			int score = scoreManager.totalScore;
 
-			if (score >= 200)
+			if (score >= 200000000)
 			{
 				AudioManager.Instance.PlaySE(AudioManager.Instance.happySe);
 				messageText.text = goodEndingMessage;
 			}
-			else if (score >= 100)
+			else if (score >= 130000000)
 			{
 				AudioManager.Instance.PlaySE(AudioManager.Instance.neutralSe);
 				messageText.text = normalEndingMessage;
