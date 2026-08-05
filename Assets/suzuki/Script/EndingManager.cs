@@ -12,6 +12,10 @@ public class EndingManager : MonoBehaviour
 	public GameObject normalEndhisyo;
 	public GameObject badEndhisyo;
 
+	public GameObject goodEndsyatyo;
+	public GameObject normalEndsyatyo;
+	public GameObject badEndsyatyo;
+
 	public TMP_Text messageText;
 	public TMP_Text resultText;
 
@@ -67,16 +71,19 @@ public class EndingManager : MonoBehaviour
 		{
 			goodEndingImage.SetActive(true);
 			goodEndhisyo.SetActive(true);
+			goodEndsyatyo.SetActive(true);
 		}
 		else if (score >= 100)
 		{
 			normalEndingImage.SetActive(true);
 			normalEndhisyo.SetActive(true);
+			normalEndsyatyo.SetActive(true);
 		}
 		else
 		{
 			badEndingImage.SetActive(true);
 			badEndhisyo.SetActive(true);
+			badEndsyatyo.SetActive(true);
 		}
 
 		// ★ 最初の共通メッセージを表示
