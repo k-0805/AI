@@ -23,7 +23,6 @@ public class EndingManager : MonoBehaviour
 
 	private int step = 0;
 
-	// ★ エンディングごとの専用メッセージ
 	[TextArea(2, 4)]
 	public string goodEndingMessage;
 	[TextArea(2, 4)]
@@ -35,55 +34,75 @@ public class EndingManager : MonoBehaviour
 	{
 		scoreManager = ScoreManager.Instance;
 
-		step = 0;
-
-		// 最初の共通メッセージ
-		messageText.text = "今回の取引の結果は…";
-
 		// 最初は非表示
+		messageText.gameObject.SetActive(false);
 		resultText.gameObject.SetActive(false);
-
 		retryButton.gameObject.SetActive(false);
 		titleButton.gameObject.SetActive(false);
 
+		// 画像類を一旦消す
 		goodEndingImage.SetActive(false);
 		normalEndingImage.SetActive(false);
 		badEndingImage.SetActive(false);
 
+		goodEndhisyo.SetActive(false);
+		normalEndhisyo.SetActive(false);
+		badEndhisyo.SetActive(false);
+
+		// ★ シーン遷移直後に画像＋「今回の結果は…」を表示
+		ShowInitialEnding();
+
+		// 次のクリックで専用メッセージへ
+		step = 1;
+
 		messageClickButton.onClick.AddListener(OnClickProgress);
+	}
+
+	void ShowInitialEnding()
+	{
+		int score = scoreManager.totalScore;
+
+		// 画像と秘書を表示
+		if (score >= 200)
+		{
+			goodEndingImage.SetActive(true);
+			goodEndhisyo.SetActive(true);
+		}
+		else if (score >= 100)
+		{
+			normalEndingImage.SetActive(true);
+			normalEndhisyo.SetActive(true);
+		}
+		else
+		{
+			badEndingImage.SetActive(true);
+			badEndhisyo.SetActive(true);
+		}
+
+		// ★ 最初の共通メッセージを表示
+		messageText.gameObject.SetActive(true);
+		messageText.text = "今回の結果は…";
 	}
 
 	void OnClickProgress()
 	{
-		if (step == 0)
+		if (step == 1)
 		{
+			// ★ エンディング専用メッセージ表示段階
 			int score = scoreManager.totalScore;
 
-			// ★ スコアに応じて画像とメッセージを切り替える
 			if (score >= 200)
-			{
-				goodEndingImage.SetActive(true);
-				goodEndhisyo.SetActive(true);
 				messageText.text = goodEndingMessage;
-			}
 			else if (score >= 100)
-			{
-				normalEndingImage.SetActive(true);
-				normalEndhisyo.SetActive(true);
 				messageText.text = normalEndingMessage;
-			}
 			else
-			{
-				badEndingImage.SetActive(true);
-				badEndhisyo.SetActive(true);
 				messageText.text = badEndingMessage;
-			}
 
-			step = 1;
+			step = 2;
 		}
-		else if (step == 1)
+		else if (step == 2)
 		{
-			// ★ このタイミングで初めて結果を表示
+			// ★ 結果表示段階
 			resultText.gameObject.SetActive(true);
 
 			string turn1 = NumberFormatter.FormatJapaneseNumber(scoreManager.turnProfits[0]);
@@ -99,9 +118,10 @@ public class EndingManager : MonoBehaviour
 
 			retryButton.gameObject.SetActive(true);
 			titleButton.gameObject.SetActive(true);
+
 			messageClickButton.gameObject.SetActive(false);
 
-			step = 2;
+			step = 3;
 		}
 	}
 }

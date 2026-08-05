@@ -1048,7 +1048,6 @@ GameObject:
   - component: {fileID: 927659187}
   - component: {fileID: 927659186}
   - component: {fileID: 927659185}
-  - component: {fileID: 927659188}
   m_Layer: 5
   m_Name: Score
   m_TagString: Untagged
@@ -1175,19 +1174,6 @@ RectTransform:
   m_AnchoredPosition: {x: 515, y: 310}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &927659188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 927659184}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ebd0414b21ce2c940a35038a4664fd35, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScoreDisplay
-  scoreText: {fileID: 927659185}
 --- !u!1 &941210727
 GameObject:
   m_ObjectHideFlags: 0
@@ -2530,6 +2516,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1438590970}
   m_CullTransparentMesh: 1
+--- !u!1 &1508270729
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1508270731}
+  - component: {fileID: 1508270730}
+  m_Layer: 0
+  m_Name: ScoreManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1508270730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508270729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b526bbedcdf1fa4a8ad8bf6f1659615, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  totalScore: 0
+  turnProfits: 000000000000000000000000
+  scoreText: {fileID: 927659185}
+--- !u!4 &1508270731
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508270729}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.59688, y: 0.33067, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1591883744
 GameObject:
   m_ObjectHideFlags: 0
@@ -3452,9 +3485,10 @@ MonoBehaviour:
   confirmationWindow: {fileID: 445610325}
   resultPanel: {fileID: 1984794012}
   randomizer: {fileID: 923865949}
-  scoreManager: {fileID: 0}
+  scoreManager: {fileID: 1508270730}
   MainUi: {fileID: 1926550564}
   secretaryController: {fileID: 612138180}
+  turnStartPanelController: {fileID: 1169420003}
   turnManager: {fileID: 690583808}
   turnText: {fileID: 1302133078}
   isInteractionLocked: 0
@@ -4347,6 +4381,7 @@ SceneRoots:
   - {fileID: 1062883616}
   - {fileID: 1871237529}
   - {fileID: 923865950}
+  - {fileID: 1508270731}
   - {fileID: 690583809}
   - {fileID: 1685582093}
   - {fileID: 2065205802}

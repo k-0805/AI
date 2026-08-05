@@ -13,6 +13,7 @@ public class TurnManager : MonoBehaviour
 	{
 		currentTurn = 1;
 		OnTurnChanged?.Invoke(currentTurn);
+		ScoreManager.Instance.ResetScore();
 	}
 
 	public void NextTurn()
