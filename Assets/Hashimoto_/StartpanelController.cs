@@ -20,6 +20,7 @@ public class StartpanelController : MonoBehaviour
 
     public void PanelSetting()
     {
+        AudioManager.Instance.PlaySE(AudioManager.Instance.clickSe);
         titlePanel.SetActive(false);
         setumeiPanel.SetActive(true);
         setumeiPanel2.SetActive(false);
@@ -27,6 +28,7 @@ public class StartpanelController : MonoBehaviour
 
     public void panel2Setting()
     {
+        AudioManager.Instance.PlaySE(AudioManager.Instance.clickSe);
         titlePanel.SetActive(false);
         setumeiPanel.SetActive(false);
         setumeiPanel2.SetActive(true);
