@@ -10,8 +10,8 @@ public class CompanySelectionView : MonoBehaviour
 	public ConfirmationWindow confirmationWindow;
 	public ResultPanel resultPanel;
 	public CompanyRandomizer randomizer;   // ★追加：抽選専用クラス
-	public ScoreManager scoreManager;
 	public GameObject MainUi;
+	public ScoreManager scoreManager;
 
 	public SecretaryController secretaryController;
 	public TurnStartPanelController turnStartPanelController;
@@ -23,6 +23,10 @@ public class CompanySelectionView : MonoBehaviour
 
 	void Start()
 	{
+		scoreManager = ScoreManager.Instance;  // ★これが必須
+
+		AudioManager.Instance.PlayBGM(AudioManager.Instance.mainBgm);
+
 		confirmationWindow.Initialize(this);
 		resultPanel.Initialize(this);
 
@@ -72,13 +76,13 @@ public class CompanySelectionView : MonoBehaviour
 	// ★企業を選んだ時
 	public void OnCompanyConfirmed(CompanyData data)
 	{
-		// 選んだ企業を記録
 		randomizer.MarkAsUsed(data);
 
-		// ★実利益をスコアに加算
-		scoreManager.AddScore(data.actualProfit, turnManager.currentTurn - 1);
+		ScoreManager.Instance.AddScore(data.actualProfit, turnManager.currentTurn - 1);
 
-		// 結果パネル表示
+		// ★ UI更新（MainシーンのScoreViewに任せる）
+		Object.FindAnyObjectByType<ScoreView>()?.UpdateView();
+
 		resultPanel.ShowResult(data);
 	}
 
