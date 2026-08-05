@@ -22,6 +22,8 @@ public class CompanySelectionView : MonoBehaviour
 
 	void Start()
 	{
+		scoreManager = ScoreManager.Instance;  // ★ 必須
+
 		confirmationWindow.Initialize(this);
 		resultPanel.Initialize(this);
 

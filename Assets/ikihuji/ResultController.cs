@@ -7,7 +7,7 @@ public class ResultController : MonoBehaviour
    {
       FadeController.Instance.FadeOut(() =>
       {
-       SceneManager.LoadScene("Title");
+       SceneManager.LoadScene("Hashimoto");
        FadeController.Instance.FadeIn();
       });
    }
