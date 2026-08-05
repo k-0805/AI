@@ -3388,7 +3388,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.16226411, g: 0.16226411, b: 0.16226411, a: 0.7254902}
+  m_Color: {r: 0.7584905, g: 0.7584905, b: 0.7584905, a: 0.7254902}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -4124,7 +4124,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5554325981117175964, guid: 8829e1eae73464349970d14c27bc2951, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -170
+      value: -200
       objectReference: {fileID: 0}
     - target: {fileID: 5554325981117175964, guid: 8829e1eae73464349970d14c27bc2951, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4229,7 +4229,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5554325981117175964, guid: 8829e1eae73464349970d14c27bc2951, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -170
+      value: -200
       objectReference: {fileID: 0}
     - target: {fileID: 5554325981117175964, guid: 8829e1eae73464349970d14c27bc2951, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4334,7 +4334,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5554325981117175964, guid: 8829e1eae73464349970d14c27bc2951, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -170
+      value: -200
       objectReference: {fileID: 0}
     - target: {fileID: 5554325981117175964, guid: 8829e1eae73464349970d14c27bc2951, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
