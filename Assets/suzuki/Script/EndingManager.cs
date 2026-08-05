@@ -8,6 +8,10 @@ public class EndingManager : MonoBehaviour
 	public GameObject normalEndingImage;
 	public GameObject badEndingImage;
 
+	public GameObject goodEndhisyo;
+	public GameObject normalEndhisyo;
+	public GameObject badEndhisyo;
+
 	public TMP_Text messageText;
 	public TMP_Text resultText;
 
@@ -59,16 +63,19 @@ public class EndingManager : MonoBehaviour
 			if (score >= 200)
 			{
 				goodEndingImage.SetActive(true);
+				goodEndhisyo.SetActive(true);
 				messageText.text = goodEndingMessage;
 			}
 			else if (score >= 100)
 			{
 				normalEndingImage.SetActive(true);
+				normalEndhisyo.SetActive(true);
 				messageText.text = normalEndingMessage;
 			}
 			else
 			{
 				badEndingImage.SetActive(true);
+				badEndhisyo.SetActive(true);
 				messageText.text = badEndingMessage;
 			}
 
@@ -92,6 +99,7 @@ public class EndingManager : MonoBehaviour
 
 			retryButton.gameObject.SetActive(true);
 			titleButton.gameObject.SetActive(true);
+			messageClickButton.gameObject.SetActive(false);
 
 			step = 2;
 		}
