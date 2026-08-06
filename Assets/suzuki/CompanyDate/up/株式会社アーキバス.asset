@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d884c084b653d843abef412500fec28, type: 3}
   m_Name: "\u682A\u5F0F\u4F1A\u793E\u30A2\u30FC\u30AD\u30D0\u30B9"
   m_EditorClassIdentifier: Assembly-CSharp::CompanyData
-  companyName: "\u682A\u5F0F\u4F1A\u793E\u30A2\u30FC\u30AD\u30D0\u30B9"
+  companyName: "(\u682A)\u30A2\u30FC\u30AD\u30D0\u30B9"
   performance: "\u597D\u8ABF"
   reputationStars: 3
   secretaryreaction: "\u666E\u901A"
