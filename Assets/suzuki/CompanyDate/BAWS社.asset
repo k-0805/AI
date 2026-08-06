@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3d884c084b653d843abef412500fec28, type: 3}
-  m_Name: "PPSE\u793E"
+  m_Name: "BAWS\u793E"
   m_EditorClassIdentifier: Assembly-CSharp::CompanyData
-  companyName: "PPSE\u793E"
+  companyName: "BAWS\u793E"
   performance: "\u666E\u901A"
-  reputationStars: 4
+  reputationStars: 3
   secretaryreaction: "\u666E\u901A"
   expectedProfit: 55000000
   actualProfit: 55000000
