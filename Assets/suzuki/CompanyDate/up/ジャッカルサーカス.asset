@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CompanyData
   companyName: "\u30B8\u30E3\u30C3\u30AB\u30EB\u30B5\u30FC\u30AB\u30B9"
   performance: "\u597D\u8ABF"
-  reputationStars: 4
+  reputationStars: 5
   secretaryreaction: "\u304A\u3059\u3059\u3081"
   expectedProfit: 55000000
   actualProfit: 80000000
