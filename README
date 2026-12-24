@@ -1,0 +1,30 @@
+# AI秘書 〜ワンクリックカンパニー〜
+
+学内3日間ゲームジャム（6人チーム）で制作した、ターン制経営シミュレーションゲームです。
+
+- **使用環境**：Unity 6000.4.4f1 / C#
+- **プレイリンク**：https://unityroom.com/games/techc-teamf/
+
+## 担当パート・主なスクリプト（鈴木 兜士）
+
+メインシーン（ゲーム進行・スコア管理・UI配置）を主に担当しました。
+
+- `CompanyData.cs`：企業データの保持・管理
+- `CompanyCard.cs`：企業カードUIの表示更新
+- `TurnManager.cs`：ターン進行およびイベント通知による終了管理
+- `CompanySelectionView.cs`：イベントを受け取った画面表示更新
+- `BackgroundController.cs`：背景の管理システム
+- `CompanyRandomizer.cs`：企業データの抽選システム
+- `CompanySelectionView.cs`：抽選された企業データの表示
+- `ConfirmationWindow.cs`：取引確認画面の制御
+- `GameInitializer.cs`：ターン更新時のパネル更新
+- `NumberFormatter.cs`：桁数の多い数字を短縮表示するスクリプト
+- `ResultPanel.cs`：取引結果画面の制御
+- `ScoreManager.cs`：スコアの管理スクリプト
+- `ScoreView.cs`：スコアのUI表示スクリプト
+- `SecretaryController.cs`：秘書の表情管理スクリプト
+- `SecretaryMessageWindow.cs`：秘書のセリフ表示の管理
+- `TurnStartPanelController.cs`：ターン開始時のターン数表示UIの管理
+- `AudioManager.cs`：オーディオ管理
+- `FadeController.cs`：フェード演出の制御
+- `EndingManager.cs`：エンディング分岐の管理
